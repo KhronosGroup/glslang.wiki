@@ -1,2 +1,170 @@
 # HLSL FAQ
 
+## Overview
+
+The glslang HLSL front end (FE) is currently complete enough to run complex real world workloads.  This document is not mean to be an HLSL language reference, but will describe the usage of HLSL in glslang, including basic invocation, creating SPIR-V modules, binding and linkage, and reflection queries.
+
+Currently the HLSL FE is complete enough to run many types of complex real world workloads.  A few incomplete areas will be described in "Limitations" below.  It can accept shaders for any shader stage, and will handle common language constructs around functions, control flow, variable and type declarations, registers and pack offsets, most DX10 and later texture methods, most preprocessor functionality, most built in semantics, attributes where they effect stage functionality, and more.
+
+Please note that the HLSL FE is not currently a validator.  It accepts well formed shaders, but may not reject invalid shaders.  Behavior in the latter case is undefined except where explicitly noted.
+
+## Basic Usage
+
+### Obtaining and Building
+
+Obtaining and building glslang is outside the scope of this document.  Please see the README.md file included with the project for details.  (*TODO: link to that here*)
+
+### Compiling HLSL shaders
+
+#### Basic Usage
+
+This document will assume that glslangValidator is somewhere in your search path, or that you have given a path to it explicitly.  "glslangValidator -?" will print a usage message including the options below.
+
+Here is an example of a simple compilation of an HLSL shader.  The options will be described below.
+
+    glslangValidator -e main -o test.spv -V -D myshader.frag
+
+This will compile the HLSL shader in myshader.frag, with an entry point named "main", and produce a SPIR-V binary module in test.spv.
+
+The options above are as follows:
+
+The "-D" option indicates that the input is an HLSL shader.  The shader stage can be automatically determined from the file suffix if the suffix is in the following list:
+
+    vert   for a vertex shader
+    tesc   for a hull (tessellation control) shader
+    tese   for a domain (tessellation evaluation) shader
+    geom   for a geometry shader
+    frag   for a pixel (fragment) shader
+    comp   for a compute shader
+
+The "-e name" option specifies the shader entry point function name.
+
+The -V option creates a SPIR-V binary.
+
+The "-o name" option provides the filename for the SPIR-V binary - in this case "test.spv"
+
+#### Common Options
+
+If the file to be compiled does not have a suffix as above, the stage can be explicitly provided using the -S option.  For example:
+
+    glslangValidator -S frag -e main -o test.spv -V -D myshader.frag
+
+The "-q" option can be used to print the reflection database:
+
+    glslangValidator -q -S frag -e main -o test.spv -V -D myshader.frag
+
+There are other options related to binding mappings that will be described later.
+
+If the file to be compiled does not have such a suffix, the stage can be explicitly given with the "-S stage" option, where stage is one of the set above.
+
+#### Advanced Options
+
+   --keep-uncalled  This will preserve uncalled functions.  Normally they are eliminated from the output.
+
+   --shift-sampler-binding  These are described in the binding section of this document below.
+   --shift-texture-binding
+   --shift-cbuffer-binding
+   --shift-uav-binding
+   --auto-map-bindings
+   --hlsl-iomap
+
+   --hlsl-offsets  *TODO...*
+
+## Limitations
+
+The following features are unimplemented or mostly unimplemented.  This may be an incomplete list.
+
+  * DX9 texturing
+  * Some preprocessor features
+  * Some mixtures of object types, e.g, structured buffers as members in classes or structures.
+  * mapping of "half" type to float
+  * inout parameter bidirectional conversions
+  * #include support
+  * immediate sampler modes
+  * most Shader model 6 features
+  * Command line specification of preprocessor symbols
+  * Texture2D etc templatized on user structures (as opposed to float4, int4, etc)
+  * Implicit matrix truncations
+
+The following have partial support:
+
+  * classes (no inheritance from interfaces yet)
+  * namespaces
+  * some unusual intrinsic functions are unimplemented.  E.g, printf.
+
+## Resource Bindings
+
+IO variables can adopt bindings from ": register()" specifications in the shader, or be automatically assigned bindings.  Offsets can be provided per HLSL register space, and these bindings can be queried with the reflection interface described below.
+
+### register()
+
+Binding numbers are can be assigned in the shader text using the register() syntax.  For example, this will create a tbuffer named "tbufName" with a binding number of 8:
+
+    tbuffer tbufName : register(b8) { ...
+
+The same applies for other resource classes, for example, samplers.
+
+### auto-mapped binding numbers
+
+IO variables without explicit bindings can be auto-assigned bindings using the `--auto-map-bindings` command line option.  HLSL shaders should also include `--hlsl-iomap` to perform the mapping in HLSL register class space.  For example:
+
+    glslangValidator -D -e main -q --hlsl-iomap --auto-map-bindings test.frag
+
+The mapping of HLSL types to register spaces is as follows:
+
+    t – for shader resource views (SRV)
+        TEXTURE1D
+        TEXTURE1DARRAY
+        TEXTURE2D
+        TEXTURE2DARRAY
+        TEXTURE3D
+        TEXTURECUBE
+        TEXTURECUBEARRAY
+        TEXTURE2DMS
+        TEXTURE2DMSARRAY
+        STRUCTUREDBUFFER
+        BYTEADDRESSBUFFER
+        BUFFER
+        TBUFFER
+        
+    s – for samplers
+        SAMPLER
+        SAMPLER1D
+        SAMPLER2D
+        SAMPLER3D
+        SAMPLERCUBE
+        SAMPLERSTATE
+        SAMPLERCOMPARISONSTATE
+
+    u – for unordered access views (UAV)
+        RWBYTEADDRESSBUFFER
+        RWSTRUCTUREDBUFFER
+        APPENDSTRUCTUREDBUFFER
+        CONSUMESTRUCTUREDBUFFER
+        RWBUFFER
+        RWTEXTURE1D
+        RWTEXTURE1DARRAY
+        RWTEXTURE2D
+        RWTEXTURE2DARRAY
+        RWTEXTURE3D
+
+    b – for constant buffer views (CBV)
+        CBUFFER
+        CONSTANTBUFFER
+
+### Binding Offsets
+
+IO objects can have offsets applied in the HLSL register class namespace class as described above.  These command line options provide an offset which will be added to the binding number provided by either register() or --auto-map-bindings:
+
+    --shift-sampler-binding  s#
+    --shift-texture-binding  t#
+    --shift-cbuffer-binding  b#
+    --shift-uav-binding      u#
+
+These have shortcuts: for example, --ssb is a synonym for --shift-sampler-binding.  See the help message for the entire set.
+
+*TODO: add example*
+
+## Reflection Queries
+
+TODO: ...
