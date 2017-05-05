@@ -20,11 +20,11 @@ Obtaining and building glslang is outside the scope of this document.  Please se
 
 This document will assume that glslangValidator is somewhere in your search path, or that you have given a path to it explicitly.  "glslangValidator -?" will print a usage message including the options below.
 
-Here is an example of a simple compilation of an HLSL shader.  The options will be described below.
+Here is an example of a simple compilation of an HLSL shader:
 
     glslangValidator -e main -o test.spv -V -D myshader.frag
 
-This will compile the HLSL shader in myshader.frag, with an entry point named "main", and produce a SPIR-V binary module in test.spv.
+This will compile the HLSL shader given in "myshader.frag", with an entry point named "main", and produce a SPIR-V binary module as output in "test.spv".
 
 The options above are as follows:
 
