@@ -213,7 +213,7 @@ Some StructuredBuffer types have associated counter buffers.  These types are:
     ConsumeStructuredBuffer
     RWStructuredBuffer
 
-The counter buffer is a separate buffer object.  Its binding can be queried with the following API:
+The counter buffer is a separate buffer object.  Its index can be queried with the following API:
 
     int TProgram::getUniformBlockCounterIndex(int index) const;
 
