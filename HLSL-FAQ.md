@@ -2,9 +2,9 @@
 
 ## Overview
 
-This document is not mean to be an HLSL language reference, but will describe the usage of HLSL in glslang, including basic invocation, creating SPIR-V modules, binding and linkage, and reflection queries.
+This document will describe the usage of HLSL in glslang, including basic invocation, creating SPIR-V modules, binding and linkage, and reflection queries.  It is not meant to describe the HLSL language.
 
-Currently the HLSL FE is complete enough to run many types of complex real world workloads.  A few incomplete areas will be described in "Limitations" below.  It can accept shaders for any shader stage, and will handle common language constructs around functions, control flow, variable and type declarations, registers and pack offsets, most DX10 and later texture methods, most preprocessor functionality, most built in semantics, attributes where they effect stage functionality, and more.
+Currently the HLSL FE is complete enough to run many types of complex real world workloads.  A few incomplete areas will be described in "Limitations" below.  It can accept shaders for any shader stage, and will handle common language constructs for functions, control flow, variable and type declarations, registers and pack offsets, most DX10 and later texture methods, most intrinsic functions, most preprocessor functionality, most built in semantics, attributes where they effect stage functionality, and more.
 
 Please note that the HLSL FE is not currently a validator.  It accepts well formed shaders, but may not reject invalid shaders.  Behavior in the latter case is undefined except where explicitly noted.
 
@@ -59,16 +59,16 @@ If the file to be compiled does not have such a suffix, the stage can be explici
 
 #### Advanced Options
 
-   --keep-uncalled  This will preserve uncalled functions.  Normally they are eliminated from the output.
+    --keep-uncalled  This will preserve uncalled functions.  Normally they are eliminated from the output.
 
-   --shift-sampler-binding  These are described in the binding section of this document below.
-   --shift-texture-binding
-   --shift-cbuffer-binding
-   --shift-uav-binding
-   --auto-map-bindings
-   --hlsl-iomap
+    --shift-sampler-binding  These are described in the binding section of this document below.
+    --shift-texture-binding
+    --shift-cbuffer-binding
+    --shift-uav-binding
+    --auto-map-bindings
+    --hlsl-iomap
 
-   --hlsl-offsets  *TODO...*
+    --hlsl-offsets  *TODO...*
 
 ## Limitations
 
