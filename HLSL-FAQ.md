@@ -55,7 +55,6 @@ The "-q" option can be used to print the reflection database:
 
 There are other options related to binding mappings that will be described later.
 
-If the file to be compiled does not have such a suffix, the stage can be explicitly given with the "-S stage" option, where stage is one of the set above.
 
 #### Advanced Options
 
