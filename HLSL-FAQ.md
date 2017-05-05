@@ -2,7 +2,7 @@
 
 ## Overview
 
-The glslang HLSL front end (FE) is currently complete enough to run complex real world workloads.  This document is not mean to be an HLSL language reference, but will describe the usage of HLSL in glslang, including basic invocation, creating SPIR-V modules, binding and linkage, and reflection queries.
+This document is not mean to be an HLSL language reference, but will describe the usage of HLSL in glslang, including basic invocation, creating SPIR-V modules, binding and linkage, and reflection queries.
 
 Currently the HLSL FE is complete enough to run many types of complex real world workloads.  A few incomplete areas will be described in "Limitations" below.  It can accept shaders for any shader stage, and will handle common language constructs around functions, control flow, variable and type declarations, registers and pack offsets, most DX10 and later texture methods, most preprocessor functionality, most built in semantics, attributes where they effect stage functionality, and more.
 
