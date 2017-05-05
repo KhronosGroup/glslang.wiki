@@ -16,7 +16,7 @@ Obtaining and building glslang is outside the scope of this document.  Please se
 
 ### Compiling HLSL shaders
 
-#### Basic Usage
+#### Simple Example
 
 This document will assume that glslangValidator is somewhere in your search path, or that you have given a path to it explicitly.  "glslangValidator -?" will print a usage message including the options below.
 
