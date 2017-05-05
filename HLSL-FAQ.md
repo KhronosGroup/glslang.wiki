@@ -152,6 +152,12 @@ The mapping of HLSL types to register spaces is as follows:
         CBUFFER
         CONSTANTBUFFER
 
+These flags can also be set through the TShader API:
+
+    void TShader::setAutoMapBindings(bool map);
+    void TShader::setHlslIoMapping(bool hlslIoMap);
+
+
 ### Binding Offsets
 
 IO objects can have offsets applied in the HLSL register class namespace class as described above.  These command line options provide an offset which will be added to the binding number provided by either register() or --auto-map-bindings:
@@ -163,8 +169,52 @@ IO objects can have offsets applied in the HLSL register class namespace class a
 
 These have shortcuts: for example, --ssb is a synonym for --shift-sampler-binding.  See the help message for the entire set.
 
-*TODO: add example*
+Here is an example which uses the above options (in shortcut form) along with binding automapping, in HLSL register space:
+
+    glslangValidator --amb --hlsl-offsets --sbb 20 --suavb 30 -q -e main -i -V -D test.frag
+
+These values can also be set through the TShader API:
+
+    void TShader::setShiftSamplerBinding(unsigned int base);
+    void TShader::setShiftTextureBinding(unsigned int base);
+    void TShader::setShiftUavBinding(unsigned int base);
+    void TShader::setShiftCbufferBinding(unsigned int base);
+
+Custom mappings can be created by overriding the TIoMapResolver class.
 
 ## Reflection Queries
 
-TODO: ...
+There are two groups of uniform reflection data, both with type information attached which can be queried through a TProgram class API.  The first group is uniform variables, and the second is for uniform blocks.  The number of each can be queried via:
+
+    int TProgram::getNumLiveUniformVariables() const;
+    int TProgram::getNumLiveUniformBlocks() const;
+
+A variable name can be mapped to a uniform index via:
+
+    int TProgram::getUniformIndex(const char* name) const;
+
+The uniform block index associated with a uniform variable index can be obtained via:
+
+    int TProgram::getUniformBlockIndex(int index) const;
+
+### Type Data
+
+The reflection API is also defined in the TProgram class.  Type information for uniforms, or uniform blocks, can be obtained via:
+
+    const TType* TProgram::getUniformTType(int index) const;
+    const TType* TProgram::getUniformBlockTType(int index) const;
+
+### StructuredBuffer counter buffers
+
+Some StructuredBuffer types have associated counter buffers.  These types are:
+
+    AppendStructuredBuffer
+    ConsumeStructuredBuffer
+    RWStructuredBuffer
+
+The counter buffer is a separate buffer object.  Its binding can be queried with the following API:
+
+    int TProgram::getUniformBlockCounterIndex(int index) const;
+
+The index argument is an index in the Uniform Block Reflection list for the structured buffer.  The return value is another index in the Uniform Block Reflection list for the associated counter.
+
