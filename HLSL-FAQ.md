@@ -85,12 +85,14 @@ The following features are unimplemented or mostly unimplemented.  This may be a
   * Command line specification of preprocessor symbols
   * Texture2D etc templatized on user structures (as opposed to float4, int4, etc)
   * Implicit matrix truncations
+  * GatherCmp* methods except for *Red.
 
 The following have partial support:
 
   * classes (no inheritance from interfaces yet)
   * namespaces
   * some unusual intrinsic functions are unimplemented.  E.g, printf.
+  * GetSamplePosition returns fixed positions, and only for 1, 2, 4, 8 and 16 cases.  Others produce (0,0).
 
 ## Resource Bindings
 
@@ -218,3 +220,10 @@ The counter buffer is a separate buffer object.  Its binding can be queried with
 
 The index argument is an index in the Uniform Block Reflection list for the structured buffer.  The return value is another index in the Uniform Block Reflection list for the associated counter.
 
+## Performance Considerations
+
+* Currently, hull shader patch constant functions with control point frequency inputs are emulated by invoking the hull shader entry point once for each control point.
+
+## Other Tools
+
+TODO: description of and link to spirv-opt, spirv-val, etc.
