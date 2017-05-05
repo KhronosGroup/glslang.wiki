@@ -218,7 +218,7 @@ The counter buffer is a separate buffer object.  Its binding can be queried with
 
     int TProgram::getUniformBlockCounterIndex(int index) const;
 
-The index argument is an index in the Uniform Block Reflection list for the structured buffer.  The return value is another index in the Uniform Block Reflection list for the associated counter.
+The index argument is an index in the Uniform Block Reflection list for the structured buffer.  The return value is another index in the Uniform Block Reflection list for the associated counter.  If there is no associated counter, the query returns -1.
 
 ## Performance Considerations
 
