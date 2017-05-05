@@ -12,7 +12,7 @@ Please note that the HLSL FE is not currently a validator.  It accepts well form
 
 ### Obtaining and Building
 
-Obtaining and building glslang is outside the scope of this document.  Please see the [README.md](https://github.com/KhronosGroup/glslang/blob/master/README.md) file included with the project for details.
+Obtaining and building glslang is outside the scope of this document.  The [github source is here](https://github.com/KhronosGroup/glslang).  Please see the [README.md](https://github.com/KhronosGroup/glslang/blob/master/README.md) file included with the project for details.
 
 ### Compiling HLSL shaders
 
