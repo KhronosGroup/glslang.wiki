@@ -225,4 +225,11 @@ The index argument is an index in the Uniform Block Reflection list for the stru
 
 ## Other Tools
 
-TODO: description of and link to spirv-opt, spirv-val, etc.
+The [SPIRV-tools](https://github.com/KhronosGroup/SPIRV-Tools) project contains a number of tools that are useful in conjunction with SPIR-V modules created through glslang:
+
+* spirv-opt is a module optimizer.
+* spirv-val is a module validator.
+* spirv-dis is a module disassembler.
+* spirv-stats prints statistics for a module.
+
+See the project's [README](https://github.com/KhronosGroup/SPIRV-Tools/blob/master/README.md) for more details.
