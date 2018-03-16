@@ -105,6 +105,12 @@ Binding numbers are can be assigned in the shader text using the register() synt
 
 The same applies for other resource classes, for example, samplers.
 
+Binding numbers can also be assigned through attributes in front of declarations:
+
+    [[vk::binding(binding, set)]]
+
+Some examples can be found [here].(https://github.com/KhronosGroup/glslang/blob/046bae0babd17ecc19fc7cbe40c35aa13ac2ee65/Test/hlsl.attributeC11.frag)
+
 ### auto-mapped binding numbers
 
 IO variables without explicit bindings can be auto-assigned bindings using the `--auto-map-bindings` command line option.  HLSL shaders should also include `--hlsl-iomap` to perform the mapping in HLSL register class space.  For example:
